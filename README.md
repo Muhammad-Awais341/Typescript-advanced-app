@@ -22,3 +22,5 @@ It extends the Godkänt version with **two extra features**.
 
 ## 📂 Other Branches
 - **main** → contains Godkänt version (base requirements only)
+<!-- Test commit to verify push -->
+
