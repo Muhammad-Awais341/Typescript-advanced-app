@@ -27,6 +27,15 @@ const ThreadDetailPage = () => {
       <p>
         <strong>Category:</strong> {thread.category}
       </p>
+
+      {/* ✅ Show tags if available */}
+      <p>
+        <strong>Tags:</strong>{" "}
+        {thread.tags && thread.tags.length > 0
+          ? thread.tags.join(", ")
+          : "No tags"}
+      </p>
+
       <p>
         <strong>Creator:</strong> {thread.creator.userName}
       </p>

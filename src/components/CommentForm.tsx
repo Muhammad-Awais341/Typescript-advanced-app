@@ -24,11 +24,19 @@ const CommentForm = () => {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
+    // ✅ Bad words filter
+    const badWords = ["badword", "uglyword", "stupid"]; // add more if you want
+    let cleanContent = content;
+    badWords.forEach((word) => {
+      const regex = new RegExp(word, "gi"); // match case-insensitive
+      cleanContent = cleanContent.replace(regex, "***");
+    });
+
     const comment: Comment = {
       id: crypto.randomUUID(),
       thread: id,
-      content,
-      creator: currentUser, // ✅ logged-in user is the comment author
+      content: cleanContent, // ✅ use censored content
+      creator: currentUser,
       isAnswer: false,
       replies: [],
     };

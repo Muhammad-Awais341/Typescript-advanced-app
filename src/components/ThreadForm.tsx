@@ -13,6 +13,7 @@ const ThreadForm = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [category, setCategory] = useState<"general" | "QNA">("general");
+  const [tags, setTags] = useState(""); // ✅ new state for tags
 
   if (!currentUser) {
     return <p>You must be logged in to create a thread.</p>;
@@ -29,6 +30,7 @@ const ThreadForm = () => {
       creationDate: new Date().toISOString().split("T")[0],
       creator: currentUser, // ✅ logged-in user as creator
       comments: [],
+      tags: tags.split(",").map((t) => t.trim()).filter(Boolean), // ✅ save tags
     };
 
     if (category === "QNA") {
@@ -49,6 +51,7 @@ const ThreadForm = () => {
     setTitle("");
     setContent("");
     setCategory("general");
+    setTags(""); // ✅ reset tags
 
     navigate("/threads");
   };
@@ -89,6 +92,18 @@ const ThreadForm = () => {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             required
+          />
+        </div>
+
+        {/* ✅ New tags input */}
+        <div className="form-group">
+          <label htmlFor="tags">Tags (comma separated)</label>
+          <input
+            id="tags"
+            type="text"
+            value={tags}
+            onChange={(e) => setTags(e.target.value)}
+            placeholder="e.g. React, TypeScript"
           />
         </div>
 
