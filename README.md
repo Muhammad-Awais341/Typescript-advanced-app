@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -68,3 +69,7 @@ export default tseslint.config([
 ])
 ```
 # typescript-group-project
+=======
+# Typescript-advanced-app
+Advanced mode version of group project. 
+>>>>>>> 762ab7808d31c81d753edb001c4e75d461434f53
